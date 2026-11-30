@@ -6,6 +6,22 @@
 
 ---
 
+## 2026-11-30: Fechamento da entrega: README e Wiki atualizados, números de testes conferidos
+
+**O que foi feito:**
+
+- **README** atualizado para o estado final: perfis, stack completa (Caddy, Resend, SonarCloud, Socket.IO), estrutura real de
+  `docs/`, link da produção e como rodar os testes.
+- **Wiki**: nova página **Testes e Qualidade** (cobertura, como rodar, CI/CD, SonarCloud e monitoramento) e números corrigidos nas
+  páginas Home e Requisitos Funcionais.
+- **Números medidos** rodando cada suíte sozinha (rodar as duas juntas sobrecarrega a máquina e causa falsos erros por tempo
+  limite): backend **795 testes, 56 arquivos, 97,66%** de cobertura; frontend **537 testes, 55 arquivos, 87,22%**. Metas do
+  playbook: 75% e 25%.
+
+**Onde encontrar:** `README.md`, Wiki (páginas Home, Requisitos Funcionais, Deploy e Testes e Qualidade).
+
+---
+
 ## 2026-11-11: Correção de dois defeitos achados na revisão cruzada (issues #25 e #26)
 
 O colega Guilherme (Guirenzo) testou a USAI no site público e abriu duas issues, as duas reproduzidas e corrigidas aqui:

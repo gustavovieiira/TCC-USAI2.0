@@ -13,9 +13,9 @@ privado por condomínio.
 ## Perfis de usuário
 
 - **Morador**, anuncia, solicita e aluga itens dentro do próprio condomínio.
-- **Síndico**, gerencia o link de acesso e o PIN do condomínio, acompanha as locações ativas.
+- **Síndico**, contrata o plano do condomínio (PIX), gerencia o link de acesso e o PIN, acompanha as locações ativas e, se houver comissão combinada, recebe uma parte de cada aluguel.
 - **Admin USAI**, controla o financeiro global da plataforma, aprova/rejeita saques, gerencia os
-  condomínios cadastrados.
+  condomínios cadastrados e define a comissão de cada um.
 
 ## Stack
 
@@ -25,10 +25,13 @@ privado por condomínio.
 | Backend | Node.js + Express + TypeScript |
 | Banco de dados | MySQL + Prisma ORM |
 | Autenticação | JWT (access + refresh) + bcrypt |
-| Pagamentos | Asaas (PIX/checkout) |
-| Infraestrutura | Docker + Docker Compose + Nginx |
-| CI/CD | GitHub Actions |
-| Observabilidade | Prometheus + Grafana |
+| Tempo real | Socket.IO (chat e notificações) |
+| E-mail | Nodemailer por SMTP (Resend em produção) |
+| Pagamentos | Asaas (PIX) |
+| Infraestrutura | Docker + Docker Compose; produção na DigitalOcean com Caddy (HTTPS) |
+| CI/CD | GitHub Actions (testes, imagens no GHCR e deploy por SSH) |
+| Análise estática | SonarCloud |
+| Observabilidade | Prometheus + Grafana (node-exporter e cAdvisor) |
 | Testes | Jest + Supertest (backend) · Vitest + Testing Library (frontend) |
 
 ## Estrutura do repositório
@@ -38,8 +41,11 @@ apps/
   backend/     # API REST (Express + Prisma)
   frontend/    # SPA (React + Vite)
 docs/
-  architecture/  # Diagramas C4
-  adr/           # Decisões técnicas
+  architecture/  # Diagramas C4 (contexto, containers e componentes)
+  identidade/    # Identidade visual (logo)
+  rfc/           # Figuras do RFC
+  progresso.md   # Diário de desenvolvimento
+infra/           # Prometheus, Grafana e arquivos de produção (Caddy, compose)
 ```
 
 ## Rodando localmente
@@ -57,11 +63,25 @@ docker compose up -d
 Veja o guia completo, incluindo o plano de deploy em produção, na
 [página de Deploy da Wiki](https://github.com/gustavovieiira/TCC-USAI2.0/wiki/Deploy).
 
+## Produção
+
+No ar em https://usainet.com.br.
+
 ## Documentação
 
-A documentação de arquitetura, requisitos e decisões técnicas vive na
-[Wiki deste repositório](../../wiki).
+A documentação de arquitetura, requisitos, decisões técnicas, deploy e testes vive na
+[Wiki deste repositório](https://github.com/gustavovieiira/TCC-USAI2.0/wiki). O diário de desenvolvimento está em
+[`docs/progresso.md`](docs/progresso.md).
+
+## Testes
+
+Na raiz, um de cada vez:
+
+```bash
+npm run test:backend    # Jest: 795 testes, 97,66% de cobertura
+npm run test:frontend   # Vitest: 537 testes, 87,22% de cobertura
+```
 
 ## Status
 
-Em desenvolvimento, Portfólio 2026/2, entrega prevista para 30/11/2026.
+Versão final do Portfólio 2026/2, entregue em 30/11/2026 e em produção.
