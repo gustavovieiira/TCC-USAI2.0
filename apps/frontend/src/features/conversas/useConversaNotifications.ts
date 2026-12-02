@@ -93,7 +93,7 @@ export function useConversaNotifications(ativo: boolean) {
 
   function abrirToast() {
     if (!toast) return;
-    navigate(`/conversas/${toast.conversaId}`);
+    void navigate(`/conversas/${toast.conversaId}`);
     setToast(null);
   }
 

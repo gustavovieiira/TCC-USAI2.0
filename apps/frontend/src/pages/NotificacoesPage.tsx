@@ -18,7 +18,7 @@ export function NotificacoesPage() {
 
   function abrir(notificacao: NotificacaoDTO) {
     marcarComoLida(notificacao.id);
-    if (notificacao.link) navigate(notificacao.link);
+    if (notificacao.link) void navigate(notificacao.link);
   }
 
   return (
