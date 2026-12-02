@@ -50,7 +50,7 @@ export function AppShell() {
   function abrirAviso() {
     if (!avisoToast) return;
     marcarComoLida(avisoToast.id);
-    if (avisoToast.link) navigate(avisoToast.link);
+    if (avisoToast.link) void navigate(avisoToast.link);
     fecharAviso();
   }
 
