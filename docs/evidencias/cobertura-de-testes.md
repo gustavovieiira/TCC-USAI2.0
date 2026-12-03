@@ -4,10 +4,10 @@ Os relatórios foram gerados pelas próprias ferramentas de teste do projeto e s
 
 ## Resumo
 
-| Parte | Ferramenta | Testes | Cobertura (linhas) |
+| Parte | Ferramenta | Testes | Cobertura (statements) |
 |---|---|---|---|
-| Backend | Jest 30 + supertest | 795 testes em 56 suítes | **97,66%** (statements) |
-| Frontend | Vitest 5 + Testing Library | 537 testes em 55 arquivos | **87,22%** (statements) |
+| Backend | Jest 30 + supertest | 795 testes em 56 suítes | **97,66%** |
+| Frontend | Vitest 5 + Testing Library | 537 testes em 55 arquivos | **87,22%** |
 | Projeto inteiro (SonarCloud) | Análise estática | — | **90,5%** |
 
 ## Backend (Jest, relatório lcov/Istanbul)
