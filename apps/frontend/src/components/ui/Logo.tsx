@@ -33,7 +33,7 @@ export function Logo({ altura = 32, comNome = true, className = '' }: LogoProps)
       <MarcaUsai tamanho={altura} />
       {comNome ? (
         <span style={{ fontSize: altura * 0.82, lineHeight: 1 }} className="tracking-[-0.02em]">
-          USAI TESTE TCC
+          USAI 
         </span>
       ) : (
         <span className="sr-only">USAI</span>
