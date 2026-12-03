@@ -31,7 +31,7 @@ describe('Logo', () => {
       </ConfiguracaoProvider>,
     );
 
-    expect(screen.getByText('USAI')).toBeInTheDocument();
+    expect(screen.getByText('USAI TESTE TCC')).toBeInTheDocument();
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 
@@ -106,7 +106,7 @@ describe('marca padrão da USAI e tela inicial', () => {
     expect(simbolo).toBeInTheDocument();
     expect(simbolo).toHaveAttribute('aria-hidden', 'true');
     expect(simbolo).toHaveAttribute('width', '40');
-    expect(screen.getByText('USAI')).toBeInTheDocument();
+    expect(screen.getByText('USAI TESTE TCC')).toBeInTheDocument();
   });
 
   it('sem o nome, o texto continua acessível para leitores de tela', () => {
