@@ -1,4 +1,5 @@
 import { PropsWithChildren, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 
 interface ModalProps {
   titulo: string;
@@ -16,7 +17,9 @@ export function Modal({ titulo, onFechar, children }: PropsWithChildren<ModalPro
     return () => document.removeEventListener('keydown', aoTeclar);
   }, [onFechar]);
 
-  return (
+  // createPortal desenha a janela direto no <body>. Assim ela não fica presa dentro de um card ou de
+  // uma lista rolável: um ancestral com animação/transform vira a referência do `fixed` e cortava o modal.
+  return createPortal(
     <div
       role="presentation"
       className="modal-overlay fixed inset-0 z-40 flex items-center justify-center bg-ink/50 p-4"
@@ -41,6 +44,7 @@ export function Modal({ titulo, onFechar, children }: PropsWithChildren<ModalPro
         </button>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
