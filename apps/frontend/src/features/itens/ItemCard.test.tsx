@@ -51,3 +51,27 @@ describe('ItemCard', () => {
     expect(screen.getByRole('img')).toHaveAttribute('src', 'https://cdn.example.com/foto.jpg');
   });
 });
+
+describe('ItemCard · responsável pelo anúncio', () => {
+  it('mostra o nome e o apartamento de quem publicou', () => {
+    render(
+      <MemoryRouter>
+        <ItemCard
+          item={{ ...itemBase, proprietario: { nome: 'Raquel Vieira', apartamento: '12' } }}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('por Raquel Vieira · Apto 12')).toBeInTheDocument();
+  });
+
+  it('não mostra a linha quando a API não traz o responsável', () => {
+    render(
+      <MemoryRouter>
+        <ItemCard item={itemBase} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.queryByText(/^por /)).not.toBeInTheDocument();
+  });
+});

@@ -103,9 +103,10 @@ export function ItemDetalhePage() {
             {sufixoDoValor(item)}
           </span>
         </p>
-        {ehServico(item) && item.proprietario && (
+        {item.proprietario && (
           <p className="mt-1 text-sm text-ink-soft">
-            Oferecido por <strong className="text-ink">{item.proprietario.nome}</strong>
+            {ehServico(item) ? 'Oferecido por' : 'Anunciado por'}{' '}
+            <strong className="text-ink">{item.proprietario.nome}</strong>
             {item.proprietario.apartamento ? ` · Apto ${item.proprietario.apartamento}` : ''}
           </p>
         )}
