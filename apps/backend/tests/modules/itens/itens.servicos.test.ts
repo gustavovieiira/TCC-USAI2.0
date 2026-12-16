@@ -246,13 +246,17 @@ describe('serviço não se aluga', () => {
   it('pedir a locação de um serviço devolve 400 e orienta a conversar com quem presta', async () => {
     (prisma.item.findFirst as jest.Mock).mockResolvedValue(servicoBase);
 
+    // datas sempre no futuro (data fixa passaria a ser recusada como "no passado" com o tempo)
+    const emDias = (dias: number) =>
+      new Date(Date.now() + dias * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
     const response = await request(createApp())
       .post('/api/locacoes')
       .set('Authorization', `Bearer ${token('morador-interessado')}`)
       .send({
         itemId: '11111111-1111-4111-8111-111111111111',
-        dataInicio: '2026-12-10',
-        dataFim: '2026-12-12',
+        dataInicio: emDias(5),
+        dataFim: emDias(7),
       });
 
     expect(response.status).toBe(400);
