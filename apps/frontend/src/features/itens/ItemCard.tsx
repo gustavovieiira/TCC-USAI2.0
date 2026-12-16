@@ -44,6 +44,12 @@ export function ItemCard({ item, indice = 0 }: ItemCardProps) {
           {item.categoria}
         </span>
         <h3 className="line-clamp-1 font-display font-semibold text-ink">{item.titulo}</h3>
+        {item.proprietario && (
+          <p className="line-clamp-1 text-xs text-ink-soft">
+            por {item.proprietario.nome}
+            {item.proprietario.apartamento ? ` · Apto ${item.proprietario.apartamento}` : ''}
+          </p>
+        )}
         <p className="mt-auto pt-2 font-display text-lg font-bold text-barro-700">
           {formatCurrency(item.valorDiaria)}
           <span className="ml-1 font-sans text-xs font-normal text-ink-soft">

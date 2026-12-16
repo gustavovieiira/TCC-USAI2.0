@@ -188,3 +188,33 @@ describe('editar um serviço', () => {
     expect(atualizar).not.toHaveBeenCalled();
   });
 });
+
+describe('detalhe de um item mostra quem anunciou', () => {
+  it('exibe "Anunciado por" com o nome e o apartamento do dono', async () => {
+    vi.spyOn(itensApi, 'buscarItem').mockResolvedValue({
+      ...itemAntigo,
+      proprietario: { nome: 'Marcos Lima', apartamento: '502' },
+    });
+    vi.spyOn(authStorage, 'getStoredUser').mockReturnValue({
+      id: 'morador-interessado',
+      nome: 'Alguém',
+      email: 'alguem@example.com',
+      papel: 'MORADOR',
+      condominioId: 'cond-1',
+      apartamento: null,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/itens/item-1']}>
+        <Routes>
+          <Route path="/itens/:id" element={<ItemDetalhePage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByText('Furadeira Bosch')).toBeInTheDocument();
+    expect(screen.getByText(/Anunciado por/)).toBeInTheDocument();
+    expect(screen.getByText('Marcos Lima')).toBeInTheDocument();
+    expect(screen.getByText(/Apto 502/)).toBeInTheDocument();
+  });
+});
